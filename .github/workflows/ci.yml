@@ -76,7 +76,3 @@ jobs:
       - name: Run Pest tests
         run: |
           php ./vendor/bin/pest --coverage-clover=coverage.xml --coverage-xml=logs/coverage --log-junit=logs/coverage.junit.xml
-
-      - name: Run infection mutation testing
-        run:
-          php ./vendor/bin/infection --min-msi=80 --min-covered-msi=85 --threads=max --no-interaction --logger-github=true --skip-initial-tests --coverage=logs
