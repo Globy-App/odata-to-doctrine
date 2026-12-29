@@ -14,6 +14,7 @@ use GlobyApp\OdataToDoctrine\DTO\QueryBuilder\QueryMapDTO;
 use GlobyApp\OdataToDoctrine\View\MetadataView;
 use GlobyApp\OdataToDoctrine\View\OdataResponseView;
 
+/** @psalm-api */
 class OdataQueryToDoctrineService
 {
     public const int DEFAULT_SKIP = 0;
@@ -148,11 +149,12 @@ class OdataQueryToDoctrineService
             $doctrineRef = $map[$clause->getProperty()]->getQueryLabel();
 
             if ($clause->getOperator() === FilterOperator::IN) {
-                if (!is_array($clause->getValue())) {
+                $inValues = $clause->getValue();
+                if (!is_array($inValues)) {
                     throw new \LogicException(sprintf('The filter value for the in operator should always be an array. Path: %s', $doctrineRef));
                 }
 
-                $qb = $qb->andWhere($this->buildExpression($clause, $qb, $doctrineRef, $i, $clause->getValue()));
+                $qb = $qb->andWhere($this->buildExpression($clause, $qb, $doctrineRef, $i, $inValues));
             } else {
                 $qb = $qb->andWhere($this->buildExpression($clause, $qb, $doctrineRef, $i));
 

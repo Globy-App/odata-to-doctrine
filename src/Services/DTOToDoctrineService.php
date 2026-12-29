@@ -10,6 +10,7 @@ use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
+/** @psalm-api */
 class DTOToDoctrineService extends OdataDoctrineBaseService
 {
     /**

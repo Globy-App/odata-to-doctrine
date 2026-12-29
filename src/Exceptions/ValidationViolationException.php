@@ -4,6 +4,7 @@ namespace GlobyApp\OdataToDoctrine\Exceptions;
 
 use Symfony\Component\Validator\ConstraintViolationListInterface;
 
+/** @psalm-api */
 class ValidationViolationException extends \Exception
 {
     private ConstraintViolationListInterface $violations;
@@ -14,7 +15,7 @@ class ValidationViolationException extends \Exception
 
         if ($violationList->count() === 1) {
             $violation = $violationList->get(0);
-            parent::__construct($violation->getMessage());
+            parent::__construct((string)$violation->getMessage());
         } else {
             parent::__construct('Multiple constraints have been violated');
         }
