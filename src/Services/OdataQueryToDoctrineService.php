@@ -98,8 +98,6 @@ class OdataQueryToDoctrineService
      * @param int|null     $skip Skip the first Y entities, if specified in the odata query. Otherwise, will not skip.
      *
      * @return Query The query builder, with skip and top applied, so will be turned into a query object
-     *
-     * @phpstan-ignore-next-line We cannot really document the type of the Paginator. This code is meant to be generic.
      */
     private function applyPaging(QueryBuilder $qb, ?int $top, ?int $skip): Query
     {

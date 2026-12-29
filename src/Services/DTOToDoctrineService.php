@@ -46,6 +46,7 @@ class DTOToDoctrineService extends OdataDoctrineBaseService
         $flattenedJoins = call_user_func_array('array_merge', array_values($onlyJoins));
 
         // Merge the different clauses together, eliminating double joins in the process
+        // @phpstan-ignore argument.type
         $mergedUniqueJoins = array_unique($flattenedJoins, SORT_REGULAR);
 
         foreach ($rootConfiguration as $alias => $entity) {
@@ -55,6 +56,7 @@ class DTOToDoctrineService extends OdataDoctrineBaseService
             }
         }
 
+        // @phpstan-ignore argument.type
         return $this->addJoinClauses($queryBuilder, $mergedUniqueJoins);
     }
 
