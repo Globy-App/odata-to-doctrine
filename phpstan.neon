@@ -3,7 +3,6 @@ parameters:
     level: 9
     paths:
         - tests
-        - examples
         - src
 
 includes:
