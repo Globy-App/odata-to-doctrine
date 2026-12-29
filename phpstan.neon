@@ -1,0 +1,10 @@
+parameters:
+    tmpDir: .tmp
+    level: 9
+    paths:
+        - tests
+        - examples
+        - src
+
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
