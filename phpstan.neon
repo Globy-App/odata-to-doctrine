@@ -1,0 +1,13 @@
+parameters:
+    tmpDir: .tmp
+    level: 9
+    paths:
+        - tests
+        - src
+    ignoreErrors:
+        -
+            identifier: trait.unused
+            path: src/Traits/OdataTrait.php
+
+includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon

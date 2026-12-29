@@ -6,6 +6,7 @@ use GlobyApp\OdataToDoctrine\DTO\ODataURLDTO;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
+/** @psalm-api */
 class QueryMapDTO
 {
     #[Assert\NotNull]

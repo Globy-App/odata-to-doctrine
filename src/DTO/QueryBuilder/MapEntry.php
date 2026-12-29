@@ -2,6 +2,7 @@
 
 namespace GlobyApp\OdataToDoctrine\DTO\QueryBuilder;
 
+/** @psalm-api */
 class MapEntry
 {
     private string $queryLabel;

@@ -2,6 +2,7 @@
 
 namespace GlobyApp\OdataToDoctrine\Attributes;
 
+/** @psalm-api */
 #[\Attribute(\Attribute::TARGET_CLASS | \Attribute::IS_REPEATABLE)]
 class DbLinkContext
 {

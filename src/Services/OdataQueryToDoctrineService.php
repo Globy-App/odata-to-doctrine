@@ -14,6 +14,7 @@ use GlobyApp\OdataToDoctrine\DTO\QueryBuilder\QueryMapDTO;
 use GlobyApp\OdataToDoctrine\View\MetadataView;
 use GlobyApp\OdataToDoctrine\View\OdataResponseView;
 
+/** @psalm-api */
 class OdataQueryToDoctrineService
 {
     public const int DEFAULT_SKIP = 0;
@@ -98,8 +99,6 @@ class OdataQueryToDoctrineService
      * @param int|null     $skip Skip the first Y entities, if specified in the odata query. Otherwise, will not skip.
      *
      * @return Query The query builder, with skip and top applied, so will be turned into a query object
-     *
-     * @phpstan-ignore-next-line We cannot really document the type of the Paginator. This code is meant to be generic.
      */
     private function applyPaging(QueryBuilder $qb, ?int $top, ?int $skip): Query
     {
@@ -150,11 +149,12 @@ class OdataQueryToDoctrineService
             $doctrineRef = $map[$clause->getProperty()]->getQueryLabel();
 
             if ($clause->getOperator() === FilterOperator::IN) {
-                if (!is_array($clause->getValue())) {
+                $inValues = $clause->getValue();
+                if (!is_array($inValues)) {
                     throw new \LogicException(sprintf('The filter value for the in operator should always be an array. Path: %s', $doctrineRef));
                 }
 
-                $qb = $qb->andWhere($this->buildExpression($clause, $qb, $doctrineRef, $i, $clause->getValue()));
+                $qb = $qb->andWhere($this->buildExpression($clause, $qb, $doctrineRef, $i, $inValues));
             } else {
                 $qb = $qb->andWhere($this->buildExpression($clause, $qb, $doctrineRef, $i));
 

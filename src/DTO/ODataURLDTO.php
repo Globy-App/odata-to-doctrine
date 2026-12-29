@@ -8,6 +8,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * This class extends the base OdataQuery from: https://github.com/Globy-App/odata-query-parser/blob/master/README.md.
  * It adds searchFields and search for adding wildcard support.
+ *
+ * @psalm-api
  */
 class ODataURLDTO extends OdataQuery
 {

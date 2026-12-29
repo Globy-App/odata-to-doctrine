@@ -67,9 +67,13 @@ trait OdataTrait
 
         return new Response(
             $serializer->serialize(
-                $responseView, 'json', ['groups' => ['odata-response', $scope],
-                    AbstractObjectNormalizer::SKIP_NULL_VALUES => true]),
-            200, ['Content-Type' => 'application/json']
+                $responseView,
+                'json',
+                ['groups' => ['odata-response', $scope],
+                    AbstractObjectNormalizer::SKIP_NULL_VALUES => true]
+            ),
+            200,
+            ['Content-Type' => 'application/json']
         );
     }
 
@@ -94,6 +98,7 @@ trait OdataTrait
         $parsedSearchFields = null === $searchFields ? [] : json_decode($searchFields, true, 10, JSON_THROW_ON_ERROR);
 
         // Compile and validate the DTO before requesting the filter overview from the order service
+        // @phpstan-ignore argument.type
         $dto = new ODataURLDTO($data, $search, $parsedSearchFields);
         $this->validateObject($validator, $dto);
 

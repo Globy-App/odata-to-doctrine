@@ -138,10 +138,12 @@ class OdataDoctrineBaseService
      * @throws \ReflectionException      if the class in $type, or a subobject of $type does not exist
      * @throws \InvalidArgumentException should not be thrown, this indicates that Attributes are missing required arguments
      * @throws \TypeError                When the object type of ReflectionType is not supported. Only ReflectionNamedType and ReflectionUnionType are supported.
+     * @psalm-suppress PossiblyUnusedParam The alias is recalculated from the property's declaring class to handle inherited properties.
      */
     protected function iterateTypes(\ReflectionType $type, string $sourceTree, string $objectIndex, array &$map, \ReflectionProperty $property, array &$iteratedObjects, array $joins, string $alias, int $recursionDepth): void
     {
         $reflectionClass = new \ReflectionClass($property->class);
+        // TODO: investigate why this property is always overridden
         $alias = $this->determineAliasForContext($reflectionClass);
 
         // This is the most basic type, and can be used to determine whether we need to add a join clause
@@ -222,15 +224,15 @@ class OdataDoctrineBaseService
             // Construct a reflection class to recursively walk through the subclass
             $reflectionClass = null;
             try {
-                /* @phpstan-ignore-next-line Type of $typeName is checked by constructing a new ReflectionClass instance and exceptions are caught */
-                $reflectionClass = new \ReflectionClass($typeName);
+                /** @psalm-suppress ArgumentTypeCoercion ReflectionClass is attempted intentionally so scalar property types fall through via ReflectionException. */
+                $reflectionClass = new \ReflectionClass($typeName); // @phpstan-ignore argument.type
             } catch (\ReflectionException) {
                 // Is expected if this is not an object, but a scalar type
                 // OR: $typeName is not a class string
             }
 
             // Determine the new alias, if any join is specified. Otherwise, keep the current alias
-            if ($reflectionClass?->getName() === null) {
+            if ($reflectionClass === null) {
                 // For simple, builtin php types, attribute binding is not supported, use the conventional logic to find the new alias
                 $alias = count($curJoins) > 0 ? $curJoins[count($curJoins) - 1]->getAlias() : $alias;
             } else {
@@ -327,7 +329,7 @@ class OdataDoctrineBaseService
         }
 
         // Extract the array of group names from each attribute instance
-        $extractedGroups = array_map(fn (\ReflectionAttribute $attr) => $attr->getArguments()[0], $groups);
+        $extractedGroups = array_map(fn (\ReflectionAttribute $attr): mixed => $attr->getArguments()[0], $groups);
 
         // And merge the group name arrays from both attributes into a single array
         $isArray = null;
@@ -347,9 +349,11 @@ class OdataDoctrineBaseService
             return [];
         }
         if ($isArray) {
+            // @phpstan-ignore argument.type, return.type
             return array_merge(...$extractedGroups);
         }
 
+        // @phpstan-ignore return.type
         return $extractedGroups;
     }
 
@@ -380,7 +384,7 @@ class OdataDoctrineBaseService
              */
             // If no join clause is specified, don't add the join condition, as this attribute is only meant to indicate an alias
             $useClause = $arguments[2] !== null;
-            $prependAlias = $arguments[4] ?? true;
+            $prependAlias = (bool) ($arguments[4] ?? true);
 
             // Add the join clause to the list of existing join clauses. Append the alias first
             $clause = $prependAlias ? sprintf('%s.%s', $alias, $arguments[2]) : $arguments[2];

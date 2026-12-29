@@ -2,10 +2,11 @@
 
 namespace GlobyApp\OdataToDoctrine\Attributes;
 
-#[\Attribute(\Attribute::TARGET_PROPERTY | \Attribute::IS_REPEATABLE)]
 /**
+ * @psalm-api
  * Multiple instances are allowed. Subclasses use the alias set in the last occurrence of this attribute.
  */
+#[\Attribute(\Attribute::TARGET_PROPERTY | \Attribute::IS_REPEATABLE)]
 class DbLinkJoin
 {
     /**

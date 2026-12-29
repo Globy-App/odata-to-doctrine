@@ -4,6 +4,7 @@ namespace GlobyApp\OdataToDoctrine\View;
 
 use Symfony\Component\Serializer\Attribute\Groups;
 
+/** @psalm-api */
 class OdataResponseView
 {
     /**
