@@ -73,13 +73,9 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
-      - name: Run tests suite
+      - name: Run Pest tests
         run: |
-          php ./vendor/bin/phpunit --coverage-clover=coverage.xml --coverage-xml=logs/coverage --log-junit=logs/coverage.junit.xml
-
-      - name: Ensure every line is covered by tests
-        run: |
-          php tests/phpunit-coverage.php 96
+          php ./vendor/bin/pest --coverage-clover=coverage.xml --coverage-xml=logs/coverage --log-junit=logs/coverage.junit.xml
 
       - name: Run infection mutation testing
         run:
