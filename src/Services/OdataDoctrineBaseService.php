@@ -349,9 +349,11 @@ class OdataDoctrineBaseService
             return [];
         }
         if ($isArray) {
+            // @phpstan-ignore argument.type, return.type
             return array_merge(...$extractedGroups);
         }
 
+        // @phpstan-ignore return.type
         return $extractedGroups;
     }
 
